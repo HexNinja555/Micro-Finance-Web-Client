@@ -10,7 +10,6 @@ import {
 } from "react-icons/fa";
 
 // Packages
-
 import Swal from "sweetalert2";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
