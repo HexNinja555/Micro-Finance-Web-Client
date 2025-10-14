@@ -1,8 +1,17 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { FaTrash, FaInfoCircle } from "react-icons/fa";
-import useAxiosPublic from "../../../../Hooks/useAxiosPublic";
+
+// Packages
 import Swal from "sweetalert2";
+import { useQuery } from "@tanstack/react-query";
+
+// Icons
+import { BiSolidErrorAlt } from "react-icons/bi";
+import { FaTrash, FaInfoCircle } from "react-icons/fa";
+
+// Hooks
+import useAxiosPublic from "../../../../Hooks/useAxiosPublic";
+
+// Modal
 import UsersDetailsModal from "./UsersDetailsModal/UsersDetailsModal";
 
 const AllUsers = () => {
@@ -25,26 +34,6 @@ const AllUsers = () => {
     queryFn: () => axiosPublic.get("/Users").then((res) => res.data),
   });
 
-  if (isLoading)
-    return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-purple-600"></div>
-        <span className="ml-3 text-purple-700 font-semibold">Loading...</span>
-      </div>
-    );
-
-  if (error)
-    return (
-      <div className="flex flex-col items-center justify-center h-64 bg-red-50 rounded-lg p-6 border border-red-300">
-        <p className="text-red-600 font-semibold text-lg mb-2">
-          Oops! Something went wrong.
-        </p>
-        <p className="text-red-500 text-sm">
-          {error?.message || "Unable to load data. Please try again later."}
-        </p>
-      </div>
-    );
-
   // Filter out admins and apply search/blood filters
   const filteredUsers = allUsers
     ?.filter((user) => user.role !== "admin")
@@ -59,6 +48,7 @@ const AllUsers = () => {
       return matchesSearch && matchesBlood;
     });
 
+  // Handle Delete
   const handleDelete = async (userId) => {
     const result = await Swal.fire({
       title: "Are you sure?",
@@ -101,12 +91,38 @@ const AllUsers = () => {
     }
   };
 
+  // Centered Loading State
+  if (isLoading)
+    return (
+      <div className="flex flex-col justify-center items-center w-full ">
+        <div className="animate-spin rounded-full h-14 w-14 border-t-4 border-b-4 border-purple-600 mb-4"></div>
+        <span className="text-purple-700 font-semibold text-lg">
+          Loading, please wait...
+        </span>
+      </div>
+    );
+
+  // Centered Error State
+  if (error)
+    return (
+      <div className=" flex flex-col justify-center items-center bg-red-50 text-center border-t border-red-200 w-full">
+        <BiSolidErrorAlt className="text-red-500 text-8xl" />
+        <p className="text-red-600 font-bold text-xl mb-2">
+          Oops! Something went wrong.
+        </p>
+        <p className="text-red-500 text-base max-w-md">
+          {error?.message || "Unable to load data. Please try again later."}
+        </p>
+      </div>
+    );
+
   return (
     <div className="p-6 text-black w-full">
       {/* Title */}
       <h1 className="text-purple-600 text-2xl font-bold text-center pb-5">
         All Users
       </h1>
+
       {/* Filters */}
       <div className="flex flex-col md:flex-row md:items-center justify-between md:gap-6 mb-4 w-full">
         {/* Search by Name or Phone */}
@@ -150,6 +166,7 @@ const AllUsers = () => {
           </select>
         </div>
       </div>
+
       {/* Table */}
       <div className="overflow-x-auto w-full rounded-lg shadow-lg border border-gray-200">
         <table className="table w-full">
