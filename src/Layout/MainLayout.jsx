@@ -1,4 +1,6 @@
 import { Outlet } from "react-router-dom";
+
+// Shared
 import Navbar from "../Shared/Navbar";
 
 const MainLayout = () => {
