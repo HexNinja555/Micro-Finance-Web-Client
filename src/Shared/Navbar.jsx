@@ -36,18 +36,20 @@ const Navbar = () => {
   };
 
   return (
-    <div className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-indigo-600 shadow-md flex justify-between items-center">
+    <nav className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-indigo-600 shadow-md flex justify-between items-center">
       {/* Title */}
-      <div className="text-white text-xl font-bold">Naziur Rojman Website</div>
+      <div className="text-white text-xl font-bold">
+        Naziur Rojman Banking Website
+      </div>
 
       {/* Logout Button */}
       <button
         onClick={handleLogout}
-        className="bg-white text-purple-600 font-semibold px-5 py-2 rounded-full hover:bg-purple-50 hover:scale-105 transition-transform duration-200 cursor-pointer"
+        className="bg-white text-purple-600 font-semibold px-10 py-2 rounded-xl hover:bg-gray-200 transition-transform duration-200 shadow-md hover:shadow-2xl cursor-pointer"
       >
         লগ আউট
       </button>
-    </div>
+    </nav>
   );
 };
 
